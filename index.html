@@ -76,6 +76,8 @@ footer{background:#181a20;color:#e6e7ea;margin-top:30px;padding:22px 0 28px;font
 footer a{color:#ffb3bb}
 .cap{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(92%,880px);background:rgba(12,14,20,.86);color:#fff;border-radius:16px;padding:12px 20px 14px;display:none;z-index:3;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .cap.on{display:block}
+.view:not(.night) .cap{background:rgba(255,255,255,.94);color:#181a20;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.view:not(.night) .cap p{color:#3d4450}
 .view:has(.cap.on) .hint{display:none}
 .cap .no{display:inline-block;background:var(--band);color:#fff;font-weight:700;border-radius:8px;padding:1px 10px;margin-right:10px;font-size:1.05rem}
 .cap b{font-size:clamp(1.15rem,2.2vw,1.6rem)}
@@ -84,12 +86,14 @@ footer a{color:#ffb3bb}
 .ctl button{background:rgba(12,14,20,.82);color:#fff;border-color:rgba(255,255,255,.25)}
 .ctl .nx{background:var(--band);border-color:var(--band);font-size:1.05rem;padding:0 20px}
 .ctl .nx[disabled]{opacity:.45;cursor:default}
-.pchips{position:absolute;left:12px;top:12px;display:none;gap:6px;z-index:4;flex-wrap:wrap;max-width:60%}
+.pbox{position:absolute;left:12px;top:12px;display:none;flex-direction:column;gap:6px;z-index:4;max-width:62%}
+.pchips{display:flex;gap:6px;flex-wrap:wrap}
+.pchips .sep{width:10px}
 .pchips button{background:rgba(12,14,20,.78);color:#fff;border-color:rgba(255,255,255,.25);min-height:40px;font-size:.9rem}
 .pchips button[aria-pressed=true]{background:#fff;color:#181a20}
 body.present{overflow:hidden}
 body.present .view{position:fixed;inset:0;height:100vh;min-height:0;border-radius:0;z-index:50}
-body.present .pchips{display:flex}
+body.present .pbox{display:flex}
 body.present .hint{display:none}
 .mode{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .mode button{min-height:40px;padding:0 12px;font-size:.9rem}
@@ -109,14 +113,14 @@ body.present .hint{display:none}
 <div>
 <div class="view" id="view">
 <div id="load"><div>3D 모델을 불러오는 중<div class="pb"><div id="pb"></div></div><small id="pbt"></small></div></div>
-<div class="pchips" id="pchips"></div><div class="ctl" id="ctl"><button id="pres" aria-pressed="false">발표 모드</button><button id="rep" hidden>이 단계 다시</button><button class="nx" id="nx" disabled>다음 단계 ▶</button></div><div class="cap" id="cap" role="status" aria-live="polite"></div>
+<div class="pbox"><div class="pchips" id="pchips"></div><div class="pchips" id="pset"><button data-n="0" aria-pressed="true">주간</button><button data-n="1" aria-pressed="false">야간</button><span class="sep"></span><button data-m="0" aria-pressed="true">직접 넘기기</button><button data-m="o" aria-pressed="false">자동 0.7배</button></div></div><div class="ctl" id="ctl"><button id="pres" aria-pressed="false">발표 모드</button><button id="rep" hidden>이 단계 다시</button><button class="nx" id="nx" disabled>다음 단계 ▶</button></div><div class="cap" id="cap" role="status" aria-live="polite"></div>
 <div class="hint"><span>끌기: 돌리기</span><span>휠·두 손가락: 확대</span><span>화면·카드 리더·측정기·긴급 호출·약 칸을 눌러 보세요</span></div>
 </div>
 <div class="cams" id="cams"></div>
 </div>
 <div class="side">
 <div class="pan"><h3>주간 · 야간</h3><div class="cams" style="margin:0" id="dn"><button id="dDay" aria-pressed="true">주간</button><button id="dNight" aria-pressed="false">야간 (빨간 빛)</button></div><p class="note" style="margin:.6em 0 0">야간에는 복도 조명이 어두워지고 기기 테두리에서 빨간 빛이 나 어디서나 찾을 수 있어요.</p></div>
-<div class="pan"><h3>시연 시나리오</h3><div class="mode" id="mode"><button data-m="0" aria-pressed="true">직접 넘기기</button><button data-m="1" aria-pressed="false">자동 1배</button><button data-m="0.5" aria-pressed="false">자동 0.5배</button></div><p class="note">직접 넘기기는 발표자가 <b>다음 단계</b> 버튼, → 키, 스페이스바, 프레젠터 리모컨으로 7단계를 한 단계씩 넘겨요. 주간·야간에 따라 첫 장면 상황 설명이 바뀌어요.</p><div class="sc" id="sc"></div>
+<div class="pan"><h3>시연 시나리오</h3><div class="mode" id="mode"><button data-m="0" aria-pressed="true">직접 넘기기</button><button data-m="o" aria-pressed="false">자동 0.7배 (연속)</button><button data-m="1" aria-pressed="false">자동 1배</button><button data-m="0.5" aria-pressed="false">자동 0.5배</button></div><p class="note">직접 넘기기는 발표자가 <b>다음 단계</b> 버튼, → 키, 스페이스바, 프레젠터 리모컨으로 7단계를 한 단계씩 넘겨요. 주간·야간에 따라 첫 장면 상황 설명이 바뀌어요.</p><div class="sc" id="sc"></div>
 </div>
 <div class="pan"><h3>약 칸 상태</h3><div class="dr" id="dr"></div><p class="note" style="margin:.7em 0 0">빨강 잠김 · 초록 열림 · 주황 보류(간부 확인)</p></div>
 <div class="pan"><h3>당직 간부 단말 (지정 관리자)</h3><p class="note">간부는 이름 없이 생활관 단위로만 봅니다.</p><ul class="feed" id="feed"><li>아직 없습니다.</li></ul></div>
@@ -364,7 +368,8 @@ const STEPS = [
 const INTRO = ['', '', '사흘째 감기 기운이 이어진다. 오늘도 종합감기약이 필요하다.', '갑자기 가슴이 답답하고 숨쉬기가 힘들다.', '같은 생활관에서 오늘 배탈 난 장병이 벌써 세 번째다.'];
 SCN.forEach((c, i) => { c.i = i; c.intro = INTRO[i]; });
 const DWELL = [3200, 3400, 2600, 2600, 4200, 4400];
-const P = {c:null, i:-1, sp:0, tm:null};
+const OLD = [2500, 3900, 1800, 1000, 2600, 4100];
+const P = {c:null, i:-1, sp:0, old:false, tm:null};
 const cap = $('cap'), nx = $('nx'), rep = $('rep');
 function showCap() {
   if (!P.c) { cap.classList.remove('on'); return; }
@@ -378,7 +383,7 @@ function runStep(i) {
   const k = P.sp ? 1 / P.sp : 1;
   const at = (ms, f) => { const tk = run; setTimeout(() => { if (tk === run) f(); }, ms * k); };
   STEPS[i].f(at, c); showCap();
-  if (P.sp && i < STEPS.length - 1) P.tm = setTimeout(() => runStep(P.i + 1), DWELL[i] * k);
+  if (P.sp && i < STEPS.length - 1) P.tm = setTimeout(() => runStep(P.i + 1), (P.old ? OLD : DWELL)[i] * k);
 }
 function startScn(n) {
   const c = SCN[n]; clearTimeout(P.tm);
@@ -392,7 +397,9 @@ $('sc').onclick = e => { const b = e.target.closest('button'); if (b) startScn(+
 $('pchips').innerHTML = SCN.map((c, i) => `<button data-i="${i}" aria-pressed="false">${esc(c.t)}</button>`).join('');
 $('pchips').onclick = e => { const b = e.target.closest('button'); if (b) startScn(+b.dataset.i); };
 nx.disabled = false; nx.onclick = nextStep; rep.onclick = () => runStep(P.i);
-$('mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; P.sp = +b.dataset.m; [...$('mode').children].forEach(x => x.setAttribute('aria-pressed', x === b)); toast(P.sp ? `자동 재생 ${P.sp}배` : '직접 넘기기: 다음 단계 버튼이나 → 키'); if (P.c) runStep(P.i); };
+function setMode(m) { P.old = m === 'o'; P.sp = P.old ? 0.7 : +m; document.querySelectorAll('#mode [data-m], #pset [data-m]').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === m)); toast(P.sp ? `자동 재생 ${P.sp}배` : '직접 넘기기: 다음 단계 버튼이나 → 키'); if (P.c) runStep(P.i); }
+$('mode').onclick = e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); };
+$('pset').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m != null) setMode(b.dataset.m); else setNight(b.dataset.n === '1'); };
 function setPresent(on) { document.body.classList.toggle('present', on); $('pres').setAttribute('aria-pressed', on); $('pres').textContent = on ? '발표 모드 끝 (Esc)' : '발표 모드';
   if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); setTimeout(fit, 50); }
 $('pres').onclick = () => setPresent(!document.body.classList.contains('present'));
@@ -440,7 +447,7 @@ const tex = new THREE.CanvasTexture(cv); tex.flipY = false; tex.colorSpace = THR
 const D = [], LED = [], LEDM = {};
 const COLS = {red:new THREE.Color(0xff2a2a), green:new THREE.Color(0x22e06a), amber:new THREE.Color(0xffae1a)};
 const GLOW = []; let NIGHT = false;
-function setNight(n) { NIGHT = n; $('dDay').setAttribute('aria-pressed', !n); $('dNight').setAttribute('aria-pressed', n); view.classList.toggle('night', n);
+function setNight(n) { NIGHT = n; $('dDay').setAttribute('aria-pressed', !n); $('dNight').setAttribute('aria-pressed', n); document.querySelectorAll('#pset [data-n]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.n === '1') === n)); if (typeof showCap === 'function' && P.c) showCap(); view.classList.toggle('night', n);
   key.intensity = n ? 0.35 : 2.2; hemi.intensity = n ? 0.12 : 0.5; scene.environmentIntensity = n ? 0.12 : 0.55; RL.forEach(l => l.intensity = n ? 0.6 : 0);
   wall.material.color.set(n ? 0x6d6a63 : 0xece8dc); wain.material.color.set(n ? 0x3c4234 : 0x7b8466); GLOW.forEach(o => o.material.color.set(n ? 0xff2a3a : 0x5a1015)); }
 let model, screenMesh, sosMesh, nfcMesh, sosMat; const THERMO = [];
